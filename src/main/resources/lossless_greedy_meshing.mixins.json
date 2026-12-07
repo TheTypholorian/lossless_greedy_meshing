@@ -1,14 +1,18 @@
 {
-	"required": true,
-	"package": "net.typho.mixin",
-	"compatibilityLevel": "JAVA_25",
-	"mixins": [
-		"ExampleMixin"
-	],
-	"injectors": {
-		"defaultRequire": 1
-	},
-	"overwrites": {
-		"requireAnnotations": true
-	}
+  "required": true,
+  "package": "net.typho.greedy_meshing.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "ChunkBuilderMeshingTaskMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  },
+  "client": [
+    "SingleVariantUnbakedMixin",
+    "accessor.SingleVariantAccessor"
+  ]
 }

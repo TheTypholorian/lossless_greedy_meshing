@@ -15,7 +15,7 @@
 	"icon": "assets/lossless_greedy_meshing/icon.png",
 	"environment": "*",
 	"entrypoints": {
-		"main": [
+		"client": [
 			{
 				"value": "net.typho.greedy_meshing.LosslessGreedyMeshing",
 				"adapter": "kotlin"

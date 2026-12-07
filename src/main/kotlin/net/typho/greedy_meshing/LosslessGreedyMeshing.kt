@@ -1,4 +1,4 @@
-package net.typho
+package net.typho.greedy_meshing
 
 import net.fabricmc.api.ModInitializer
 import net.minecraft.resources.Identifier

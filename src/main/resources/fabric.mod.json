@@ -3,9 +3,9 @@
 	"id": "lossless_greedy_meshing",
 	"version": "${version}",
 	"name": "Lossless Greedy Meshing",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "Greedy meshing while looking exactly the same as vanilla",
 	"authors": [
-		"Me!"
+		"The Typhothanian"
 	],
 	"contact": {
 		"homepage": "https://fabricmc.net/",
@@ -17,7 +17,7 @@
 	"entrypoints": {
 		"main": [
 			{
-				"value": "net.typho.LosslessGreedyMeshing",
+				"value": "net.typho.greedy_meshing.LosslessGreedyMeshing",
 				"adapter": "kotlin"
 			}
 		]
@@ -30,6 +30,7 @@
 		"minecraft": "~26.1.2",
 		"java": ">=25",
 		"fabric-api": "*",
-		"fabric-language-kotlin": "*"
+		"fabric-language-kotlin": "*",
+		"sodium": "*"
 	}
 }

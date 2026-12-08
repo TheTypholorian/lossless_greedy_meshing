@@ -3,7 +3,8 @@
   "package": "net.typho.greedy_meshing.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "ChunkBuilderMeshingTaskMixin"
+    "ChunkBuilderMeshingTaskMixin",
+    "accessor.BlockRendererAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -13,6 +14,7 @@
   },
   "client": [
     "SingleVariantUnbakedMixin",
-    "accessor.SingleVariantAccessor"
+    "accessor.SingleVariantAccessor",
+    "accessor.WeightedVariantsAccessor"
   ]
 }

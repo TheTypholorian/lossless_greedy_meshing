@@ -24,13 +24,6 @@ public class SingleVariantUnbakedMixin {
             ModelBaker modelBakery,
             Operation<BlockStateModelPart> original
     ) {
-        var part = original.call(instance, modelBakery);
-        var greedy = GreedyBlockStateModel.of(part);
-
-        if (greedy != null) {
-            return greedy;
-        }
-
-        return part;
+        return GreedyBlockStateModel.tryCompress(original.call(instance, modelBakery));
     }
 }

@@ -64,6 +64,9 @@ class GreedyBlockStateModel(
 
             return GreedyBlockStateModel(north, south, east, west, up, down, part.useAmbientOcclusion(), part.particleMaterial())
         }
+
+        @JvmStatic
+        fun tryCompress(part: BlockStateModelPart) = of(part) ?: part
     }
 
     @JvmField

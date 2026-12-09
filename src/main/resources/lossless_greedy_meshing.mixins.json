@@ -4,8 +4,13 @@
   "compatibilityLevel": "JAVA_25",
   "mixins": [
     "ChunkBuilderMeshingTaskMixin",
+    "DefaultChunkRendererMixin",
+    "RenderRegionMixin",
+    "ShaderChunkRendererMixin",
     "accessor.BlockRendererAccessor",
-    "accessor.CompactChunkVertexAccessor"
+    "accessor.CompactChunkVertexAccessor",
+    "accessor.DefaultChunkRendererAccessor",
+    "accessor.ShaderChunkRendererAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

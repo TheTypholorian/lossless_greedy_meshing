@@ -15,3 +15,10 @@ pluginManagement {
 
 // Should match your modid
 rootProject.name = "lossless_greedy_meshing"
+
+includeBuild("../sodium") {
+	dependencySubstitution {
+		substitute(module("net.caffeinemc:sodium-common"))
+			.using(project(":common"))
+	}
+}

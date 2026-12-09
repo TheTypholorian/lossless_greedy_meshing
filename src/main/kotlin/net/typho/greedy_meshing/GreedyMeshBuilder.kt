@@ -22,7 +22,7 @@ import net.typho.greedy_meshing.mixin.accessor.BlockRendererAccessor
 import net.typho.greedy_meshing.mixin.accessor.SingleVariantAccessor
 import net.typho.greedy_meshing.mixin.accessor.WeightedVariantsAccessor
 
-class GreedyMeshManager(
+class GreedyMeshBuilder(
     @JvmField
     val context: ChunkBuildContext,
     @JvmField
@@ -123,10 +123,10 @@ class GreedyMeshManager(
             mutable.setLight(3, LightCoordsUtil.FULL_BRIGHT)
 
             // TODO remove unnecessary multiplication
-            mutable.setPos(0, mutable.getX(0) * mx, mutable.getY(0) * my, mutable.getZ(0) * mz)
-            mutable.setPos(1, mutable.getX(1) * mx, mutable.getY(1) * my, mutable.getZ(1) * mz)
-            mutable.setPos(2, mutable.getX(2) * mx, mutable.getY(2) * my, mutable.getZ(2) * mz)
-            mutable.setPos(3, mutable.getX(3) * mx, mutable.getY(3) * my, mutable.getZ(3) * mz)
+            //mutable.setPos(0, mutable.getX(0) * mx, mutable.getY(0) * my, mutable.getZ(0) * mz)
+            //mutable.setPos(1, mutable.getX(1) * mx, mutable.getY(1) * my, mutable.getZ(1) * mz)
+            //mutable.setPos(2, mutable.getX(2) * mx, mutable.getY(2) * my, mutable.getZ(2) * mz)
+            //mutable.setPos(3, mutable.getX(3) * mx, mutable.getY(3) * my, mutable.getZ(3) * mz)
 
             blockRenderer.`lossless_greedy_meshing$posOffset`().set(ox, oy, oz)
             blockRenderer.`lossless_greedy_meshing$bufferQuad`(mutable, FloatArray(4) { 1f }, DefaultMaterials.forChunkLayer(quad.materialInfo.layer))

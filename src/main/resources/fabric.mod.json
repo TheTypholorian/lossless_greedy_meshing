@@ -32,5 +32,6 @@
 		"fabric-api": "*",
 		"fabric-language-kotlin": "*",
 		"sodium": "*"
-	}
+	},
+	"accessWidener": "lossless_greedy_meshing.ct"
 }

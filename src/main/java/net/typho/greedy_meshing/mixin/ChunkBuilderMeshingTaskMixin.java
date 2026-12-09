@@ -14,7 +14,7 @@ import net.caffeinemc.mods.sodium.client.util.task.CancellationToken;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
-import net.typho.greedy_meshing.GreedyMeshManager;
+import net.typho.greedy_meshing.GreedyMeshBuilder;
 import net.typho.greedy_meshing.LosslessGreedyMeshing;
 import org.joml.Vector3dc;
 import org.spongepowered.asm.mixin.Mixin;
@@ -36,9 +36,9 @@ public abstract class ChunkBuilderMeshingTaskMixin extends ChunkBuilderTask<Chun
             ChunkBuildContext buildContext,
             CancellationToken cancellationToken,
             CallbackInfoReturnable<ChunkBuildOutput> cir,
-            @Share(value = "greedy_mesh_manager", namespace = LosslessGreedyMeshing.MOD_ID) LocalRef<GreedyMeshManager> greedyMeshManager
+            @Share(value = "greedy_mesh_builder", namespace = LosslessGreedyMeshing.MOD_ID) LocalRef<GreedyMeshBuilder> greedyMeshBuilder
     ) {
-        greedyMeshManager.set(new GreedyMeshManager(buildContext, section));
+        greedyMeshBuilder.set(new GreedyMeshBuilder(buildContext, section));
     }
 
     @WrapOperation(
@@ -55,9 +55,9 @@ public abstract class ChunkBuilderMeshingTaskMixin extends ChunkBuilderTask<Chun
             BlockPos pos,
             @SuppressWarnings("NameDoesntMatchTargetClass") BlockPos sectionRelative,
             Operation<Void> original,
-            @Share(value = "greedy_mesh_manager", namespace = LosslessGreedyMeshing.MOD_ID) LocalRef<GreedyMeshManager> greedyMeshManager
+            @Share(value = "greedy_mesh_builder", namespace = LosslessGreedyMeshing.MOD_ID) LocalRef<GreedyMeshBuilder> greedyMeshBuilder
     ) {
-        if (!greedyMeshManager.get().trySubmit(model, state, pos)) {
+        if (!greedyMeshBuilder.get().trySubmit(model, state, pos)) {
             original.call(instance, model, state, pos, sectionRelative);
         }
     }
@@ -73,8 +73,8 @@ public abstract class ChunkBuilderMeshingTaskMixin extends ChunkBuilderTask<Chun
             ChunkBuildContext buildContext,
             CancellationToken cancellationToken,
             CallbackInfoReturnable<ChunkBuildOutput> cir,
-            @Share(value = "greedy_mesh_manager", namespace = LosslessGreedyMeshing.MOD_ID) LocalRef<GreedyMeshManager> greedyMeshManager
+            @Share(value = "greedy_mesh_builder", namespace = LosslessGreedyMeshing.MOD_ID) LocalRef<GreedyMeshBuilder> greedyMeshBuilder
     ) {
-        greedyMeshManager.get().finish();
+        greedyMeshBuilder.get().finish();
     }
 }

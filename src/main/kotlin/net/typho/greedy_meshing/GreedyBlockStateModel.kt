@@ -62,6 +62,31 @@ class GreedyBlockStateModel(
                 return null
             }
 
+            // TODO
+            if (!north.materialInfo.sprite.transparency().isOpaque) {
+                return null
+            }
+
+            if (!south.materialInfo.sprite.transparency().isOpaque) {
+                return null
+            }
+
+            if (!east.materialInfo.sprite.transparency().isOpaque) {
+                return null
+            }
+
+            if (!west.materialInfo.sprite.transparency().isOpaque) {
+                return null
+            }
+
+            if (!up.materialInfo.sprite.transparency().isOpaque) {
+                return null
+            }
+
+            if (!down.materialInfo.sprite.transparency().isOpaque) {
+                return null
+            }
+
             return GreedyBlockStateModel(north, south, east, west, up, down, part.useAmbientOcclusion(), part.particleMaterial())
         }
 

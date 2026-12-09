@@ -6,6 +6,10 @@ plugins {
 	id("org.jetbrains.kotlin.jvm") version "2.5.0"
 }
 
+loom {
+	accessWidenerPath.set(project.file("src/main/resources/lossless_greedy_meshing.ct"))
+}
+
 repositories {
 	// Add repositories to retrieve artifacts from in here.
 	// You should only use this when depending on other mods because
@@ -23,7 +27,7 @@ dependencies {
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation("net.fabricmc.fabric-api:fabric-api:${providers.gradleProperty("fabric_api_version").get()}")
     implementation("net.fabricmc:fabric-language-kotlin:${providers.gradleProperty("fabric_kotlin_version").get()}")
-	implementation("maven.modrinth:sodium:mc26.1.2-0.9.2-fabric")
+	implementation("maven.modrinth:sodium:mc26.1.2-0.9.4-fabric")
 }
 
 tasks.processResources {

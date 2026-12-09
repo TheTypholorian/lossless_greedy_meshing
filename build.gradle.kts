@@ -4,6 +4,7 @@ plugins {
 	id("net.fabricmc.fabric-loom")
 	`maven-publish`
 	id("org.jetbrains.kotlin.jvm") version "2.5.0"
+	id("org.jetbrains.gradle.plugin.idea-ext") version "1.4.1"
 }
 
 loom {
